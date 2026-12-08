@@ -1,0 +1,34 @@
+name: Apply Patches and Build
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-patches.yml'
+      - 'server/**'
+      - 'client/**'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Apply Patches
+        run: |
+          for f in patch-server.sh patch-core1.sh patch-core2.sh; do
+            if [ -f "$f" ]; then
+              tr -d '\r' < "$f" | awk '/^#!\/usr\/bin\/env bash/{fn=1} fn{print} /^echo "Patch/{exit}' > "/tmp/$f"
+              bash "/tmp/$f"
+            fi
+          done
+          git config user.name "vajra-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add server client
+          git commit -m "Apply VAJRA SOCIAL patches" || true
+          git push || true
+      - name: Build Server
+        run: cd server && npm install && npm run build
+      - name: Build Client
+        run: cd client && npm install && npm run build
