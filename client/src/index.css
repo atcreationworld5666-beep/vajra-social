@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root, [data-theme='dark'] { --v-bg: #17131C; --v-surface: #211B29; --v-card: #2A2135; --v-border: rgba(213, 172, 105, 0.24); --v-text: #F6F0E8; --v-muted: #C2B5BF; }
+[data-theme='light'] { --v-bg: #F6F0E8; --v-surface: #FFFFFF; --v-card: #EFE5DA; --v-border: rgba(118, 45, 75, 0.22); --v-text: #17131C; --v-muted: #5C4B56; }
+body { background-color: var(--v-bg); color: var(--v-text); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+.vajra-grad { background: linear-gradient(135deg, #762D4B 0%, #C13B70 50%, #F04F67 100%); }
+.vajra-gold-grad { background: linear-gradient(135deg, #D5AC69 0%, #F04F67 100%); }
+.vajra-panel { background-color: var(--v-surface); border: 1px solid var(--v-border); }
+.vajra-card { background-color: var(--v-card); border: 1px solid var(--v-border); }
