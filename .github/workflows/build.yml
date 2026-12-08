@@ -1,0 +1,31 @@
+name: Unpack and Build VAJRA SOCIAL
+on:
+  push:
+    branches: [ main ]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Unpack Project Files
+        run: |
+          if [ -f setup-1.sh ] && [ -f setup-2.sh ] && [ ! -d server ]; then
+            tr -d '\r' < setup-1.sh | awk '/^#!\/usr\/bin\/env bash/{f=1} f{print} /^echo "Part 1/{exit}' > /tmp/s1.sh
+            tr -d '\r' < setup-2.sh | awk '/^#!\/usr\/bin\/env bash/{f=1} f{print} /^echo "Part 2/{exit}' > /tmp/s2.sh
+            bash /tmp/s1.sh
+            bash /tmp/s2.sh
+            git config user.name "vajra-bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add .
+            git commit -m "Unpack VAJRA SOCIAL full-stack files" || true
+            git push
+          fi
+      - name: Build Server
+        run: cd server && npm install && npm run build
+      - name: Build Client
+        run: cd client && npm install && npm run build
